@@ -1,0 +1,54 @@
+:root {
+    --primary-color: #007bff;
+    --bg-light: #f8f9fa;
+    --text-light: #212529;
+    --bg-dark: #343a40;
+    --text-dark: #f8f9fa;
+}
+
+body {
+    background-color: var(--bg-light);
+    color: var(--text-light);
+    transition: background-color 0.3s, color 0.3s;
+}
+
+body.dark {
+    background-color: var(--bg-dark);
+    color: var(--text-dark);
+}
+
+body.dark .bg-light { background: var(--bg-dark) !important; }
+body.dark .card { background: var(--bg-dark); color: var(--text-dark); border-color: var(--primary-color); }
+body.dark .navbar { background: var(--bg-dark) !important; }
+body.dark .navbar-brand, .nav-link { color: var(--text-dark) !important; }
+body.dark i { color: var(--text-dark); }
+body.dark .text-dark { color: var(--text-light) !important; }
+
+/* Hero */
+.hero {
+    background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
+    background-size: 400% 400%;
+    animation: gradientShift 15s ease infinite;
+}
+@keyframes gradientShift {
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+.hero-img { width: 200px; height: 200px; }
+.fadeInUp { animation: fadeInUp 1.5s ease forwards; opacity: 0; }
+@keyframes fadeInUp {
+    0% { transform: translateY(20px); opacity: 0; }
+    100% { transform: translateY(0); opacity: 1; }
+}
+
+/* Cards */
+.service-card, .team-card { transition: transform 0.3s, box-shadow 0.3s; }
+.service-card:hover, .team-card:hover { transform: scale(1.05); box-shadow: 0 10px 20px rgba(0,0,0,0.2); }
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .hero h1 { font-size: 2rem; }
+    .hero p { font-size: 1rem; }
+}
